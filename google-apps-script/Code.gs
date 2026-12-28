@@ -2,7 +2,7 @@
 // The one spreadsheet replies are saved in (the long code in its address)
 const BOOK = '1tnEHeG0KT4MkD5j9LWhRqi06fyC6WlF2woCWQo2D7WA';
 const SHEET = 'RSVP';
-const HEAD = ['Received', 'Attending', 'Name', 'Phone', 'Pax', 'Vegetarian', 'Non-vegetarian', 'Reply ID'];
+const HEAD = ['Received', 'Attending', 'Name', 'Phone', 'Pax', 'Vegetarian', 'Non-vegetarian'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -21,15 +21,20 @@ function doPost(e) {
     if (!sheet.getLastRow()) {
       sheet.appendRow(HEAD);
       sheet.setFrozenRows(1);
-      sheet.getRange('A1:H1').setFontWeight('bold');
+      sheet.getRange('A1:G1').setFontWeight('bold');
     }
     // The leading apostrophe keeps guests' text as text (phone zeros stay, formulas never run)
-    const row = [new Date(), yes ? 'Yes' : 'No', "'" + name, "'" + phone, veg + non, veg, non, "'" + id];
-    // A guest who changes their reply updates their own row
+    const row = [new Date(), yes ? 'Yes' : 'No', "'" + name, "'" + phone, veg + non, veg, non];
+    // A guest who changes their reply updates their own row. The script remembers, outside the
+    // sheet, the name and phone each device last sent. If that row was edited or removed, a new row is added.
+    const memory = PropertiesService.getScriptProperties();
+    const before = JSON.parse(memory.getProperty(id) || 'null');
     const last = sheet.getLastRow();
-    const ids = last > 1 ? sheet.getRange(2, 8, last - 1, 1).getValues().map(r => String(r[0])) : [];
-    const at = ids.indexOf(id);
+    const rows = before && last > 1 ? sheet.getRange(2, 3, last - 1, 2).getDisplayValues() : [];
+    const at = rows.findIndex(r => r[0] === before[0] && r[1] === before[1]);
     sheet.getRange(at < 0 ? last + 1 : at + 2, 1, 1, row.length).setValues([row]);
+    SpreadsheetApp.flush();
+    memory.setProperty(id, JSON.stringify([name, phone]));
     return reply({ ok: true });
   } catch (err) {
     return reply({ ok: false, error: String(err.message || err) });
