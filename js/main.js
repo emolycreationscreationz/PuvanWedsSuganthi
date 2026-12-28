@@ -36,7 +36,7 @@
     glide = requestAnimationFrame(step);
   };
   const home = i => Math.ceil(from[i] + arrive(i));
-  const goTo = id => glideTo(home(pages.findIndex(p => p.id === id)), 1900);
+  const goTo = id => glideTo(home(pages.findIndex(p => p.id === id)), 1300);
   document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => goTo(b.dataset.go)));
 
   // A swipe that ends between two pages finishes the change by itself
@@ -45,7 +45,7 @@
     if (!opened || touching || glide) return;
     const i = pages.findIndex((_, i) => i && scrollY > from[i] + 1 && scrollY < home(i) - 1); if (i < 0) return;
     const p = (scrollY - from[i]) / soak, on = way > 0 ? p > .1 : p > .9;
-    glideTo(on ? home(i) : from[i], 500 + 1000 * (on ? 1 - p : p));
+    glideTo(on ? home(i) : from[i], 400 + 700 * (on ? 1 - p : p));
   };
   const rest = () => { clearTimeout(resting); resting = setTimeout(settle, 130); };
   addEventListener("scroll", () => { if (scrollY !== prevY) way = scrollY > prevY ? 1 : -1; prevY = scrollY; rest(); }, { passive: true });
@@ -66,8 +66,8 @@
     }
     pages.forEach((p, i) => {
       const next = soaked[i + 1] || 0, wet = Math.min(Math.max((soaked[i] - .12) / .88, 0), 1), art = paintings[i];
-      // Words leave before the next painting comes, and arrive after their own has settled
-      p.classList.toggle("on", opened && soaked[i] > .8 && next < .07);
+      // Words leave before the next painting comes, and arrive as their own settles
+      p.classList.toggle("on", opened && soaked[i] > .6 && next < .07);
       const top = Math.min(0, Math.max(V - tall[i], from[i] + arrive(i) - y));
       const live = art?.ready;
       const fade = live || i === 0 ? "" : String(wet); if (p.fade !== fade) p.firstElementChild.style.opacity = p.fade = fade;
@@ -110,10 +110,10 @@
     if (!calm) await playFilm();
     scrollTo(0, 0);
     cover.classList.add("blooming");
-    await wait(calm ? 50 : 1500);
+    await wait(calm ? 50 : 850);
     opened = true; document.body.classList.remove("sealed"); book.inert = false;
     if (!calm) Petals.drift(innerWidth > 700 ? 18 : 11);
-    await wait(calm ? 50 : 1100);
+    await wait(calm ? 50 : 1750);
     cover.remove();
   };
   cover.addEventListener("click", open);
