@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puvan &amp; Suganthi | Wedding Invitation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sunday, 21 March 2027 at Sri Bala Subramaniar Temple, Karak, Pahang. Open your invitation and RSVP.">
+<meta name="theme-color" content="#ebe4d8">
+<!-- Link preview (WhatsApp, Facebook, iMessage). Change the address if the site moves to its own domain. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Puvan &amp; Suganthi are getting married">
+<meta property="og:description" content="Sunday, 21 March 2027, Karak, Pahang. Tap to open your invitation.">
+<meta property="og:image" content="https://emolycreationscreationz.github.io/PuvanWedsSuganthi/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" as="image" href="assets/opening-first.jpg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/italianno-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>.cover{display:none}html{overflow:auto!important}.rv,.write{opacity:1!important;-webkit-mask:none!important;mask:none!important}</style></noscript>
+</head>
+<body class="sealed">
+
+<!-- 1. Opening -->
+<div class="cover" id="cover">
+  <div class="cover-stage">
+    <video id="film" playsinline preload="auto" poster="assets/opening-first.jpg" src="assets/opening.mp4"></video>
+    <img id="still" src="assets/opening-first.jpg" alt="A handmade paper envelope painted with pink lotuses, tied with ribbon and closed with a gold wax seal">
+    <div class="card-words" aria-hidden="true">
+      <p>With joyful hearts</p>
+      <p>we invite you to</p>
+      <p>the wedding of</p>
+    </div>
+  </div>
+  <button class="seal" id="seal" aria-label="Break the wax seal and open the invitation"><i></i><i></i></button>
+  <p class="seal-hint" id="hint">Tap the seal to open</p>
+</div>
+
+<main class="book" id="book" inert>
+
+  <!-- 2. Bride and groom -->
+  <section class="page names" id="names" data-art="names" aria-label="The couple">
+    <div class="art"></div>
+    <div class="content">
+      <h1>
+        <span class="who"><span class="write" style="--d:.5s">Puvan</span><span class="rv small" style="--d:1.5s">Rajagobal</span></span>
+        <span class="amp rv" style="--d:1.8s">&amp;</span>
+        <span class="who"><span class="write" style="--d:2s">Suganthi</span><span class="rv small" style="--d:3.2s">Radza Krisnan</span></span>
+      </h1>
+      <button class="cue rv" style="--d:4s" data-go="venue" aria-label="Go to the wedding details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 3. Date, time and venue -->
+  <section class="page venue" id="venue" data-art="venue" aria-labelledby="venue-h">
+    <div class="art"></div>
+    <div class="content">
+      <h2 class="rv" id="venue-h">Our wedding day</h2>
+      <p class="date" aria-label="Sunday, 21 March 2027">
+        <span class="rv" style="--d:.2s">Sunday</span>
+        <span class="write day" style="--d:.35s">21</span>
+        <span class="rv" style="--d:.5s">March 2027</span>
+      </p>
+      <p class="time rv" style="--d:.6s">9.55 am to 11.40 am</p>
+      <p class="place rv" style="--d:.75s"><b>Sri Bala Subramaniar Temple</b>Karak, Pahang</p>
+      <p class="links rv" style="--d:.9s">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Bala+Subramaniar+Temple+Karak+Pahang">Google Maps</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://waze.com/ul?q=Sri%20Bala%20Subramaniar%20Temple%20Karak%20Pahang&amp;navigate=yes">Waze</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. RSVP -->
+  <section class="page rsvp" id="rsvp" data-art="rsvp" aria-labelledby="rsvp-h">
+    <div class="art"></div>
+    <div class="content">
+      <h2 class="write" id="rsvp-h">RSVP</h2>
+      <p class="lead rv" style="--d:.3s">Will you be joining us?</p>
+
+      <form id="form" novalidate>
+        <fieldset class="choice rv">
+          <legend class="sr">Will you attend the wedding?</legend>
+          <label><input type="radio" name="attending" id="a-yes" value="yes"><span>Joyfully attending</span></label>
+          <label><input type="radio" name="attending" id="a-no" value="no"><span>Unable to attend</span></label>
+          <p class="err" id="e-attending" role="alert"></p>
+        </fieldset>
+
+        <div class="field rv">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name">
+          <p class="err" id="e-name" role="alert"></p>
+        </div>
+        <div class="field rv">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="012-345 6789" aria-describedby="e-phone">
+          <p class="err" id="e-phone" role="alert"></p>
+        </div>
+
+        <div class="fold" id="party"><div>
+          <div class="count main" data-count="pax">
+            <span class="lab" id="l-pax">Number of pax<small>Including yourself</small></span>
+          </div>
+          <div class="count" data-count="veg">
+            <span class="lab" id="l-veg"><i class="mark veg"></i>Vegetarian</span>
+          </div>
+          <div class="count" data-count="nonveg">
+            <span class="lab" id="l-nonveg"><i class="mark non"></i>Non-vegetarian</span>
+          </div>
+          <p class="tally" id="tally" role="status"></p>
+        </div></div>
+
+        <button class="btn solid rv" id="send" type="submit">Send RSVP</button>
+        <p class="err center" id="e-send" role="alert"></p>
+      </form>
+
+      <div class="thanks" id="thanks" tabindex="-1" hidden>
+        <img src="assets/lotus.jpg" alt="">
+        <h3 id="t-title"></h3>
+        <p id="t-body"></p>
+        <p class="note" id="t-note" hidden>Preview only: this reply is not being collected yet.</p>
+        <button class="btn" id="again" type="button">Change my reply</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Closing -->
+  <section class="page closing" id="closing" data-art="closing" aria-label="Closing message">
+    <div class="art"></div>
+    <div class="content">
+      <p class="wish rv">We can’t wait to celebrate our big day with your blessings</p>
+      <table class="cal rv" style="--d:.25s" id="cal">
+        <caption>March 2027</caption>
+        <thead><tr><th scope="col" abbr="Sunday">S</th><th scope="col" abbr="Monday">M</th><th scope="col" abbr="Tuesday">T</th><th scope="col" abbr="Wednesday">W</th><th scope="col" abbr="Thursday">T</th><th scope="col" abbr="Friday">F</th><th scope="col" abbr="Saturday">S</th></tr></thead>
+        <tbody>
+          <tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+          <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+          <tr><td class="big" aria-label="21, our wedding day"><b>21</b><svg viewBox="0 0 60 56" aria-hidden="true"><path pathLength="1" d="M31 13C27 3 8 2 5 18c-3 15 14 26 26 35 11-9 27-20 24-35C52 3 35 2 30 14"/></svg></td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+          <tr><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="days rv" id="days" style="--d:.4s"></p>
+      <p class="links rv" style="--d:.5s">
+        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Puvan%20%26%20Suganthi%27s%20Wedding&amp;dates=20270321T015500Z/20270321T034000Z&amp;location=Sri%20Bala%20Subramaniar%20Temple%2C%20Karak%2C%20Pahang">Google Calendar</a>
+        <a class="btn" href="assets/wedding.ics">Apple Calendar</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<script src="js/config.js"></script>
+<script src="js/painting.js"></script>
+<script src="js/petals.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
