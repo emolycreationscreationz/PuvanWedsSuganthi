@@ -38,22 +38,21 @@
 
   <!-- 2. Bride and groom -->
   <div class="hold">
-  <section class="page names" id="names" data-art="names" aria-label="The couple">
+  <section class="page names" id="names" data-art="names" data-next="Scroll for our wedding day" aria-label="The couple">
     <div class="art"></div>
     <div class="content">
-      <h1>
+      <h1 data-clear>
         <span class="who"><span class="write" style="--d:.5s">Puvan</span><span class="rv small" style="--d:1.5s">Rajagobal</span></span>
         <span class="amp rv" style="--d:1.8s">&amp;</span>
         <span class="who"><span class="write" style="--d:2s">Suganthi</span><span class="rv small" style="--d:3.2s">Radza Krisnan</span></span>
       </h1>
-      <button class="cue rv" style="--d:4s" data-go="venue" aria-label="Go to the wedding details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
     </div>
   </section>
   </div>
 
   <!-- 3. Date, time and venue -->
   <div class="hold">
-  <section class="page venue" id="venue" data-art="venue" aria-labelledby="venue-h">
+  <section class="page venue" id="venue" data-art="venue" data-next="Scroll down to RSVP" aria-labelledby="venue-h">
     <div class="art"></div>
     <div class="content">
       <h2 class="rv" id="venue-h">Our wedding day</h2>
@@ -64,7 +63,7 @@
       </p>
       <p class="time rv" style="--d:.6s">9.55 am to 11.40 am</p>
       <p class="place rv" style="--d:.75s"><b>Sri Bala Subramaniar Temple</b>Karak, Pahang</p>
-      <p class="links rv" style="--d:.9s">
+      <p class="links rv" data-clear style="--d:.9s">
         <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Bala+Subramaniar+Temple+Karak+Pahang">Google Maps</a>
         <a class="btn" target="_blank" rel="noopener" href="https://waze.com/ul?q=Sri%20Bala%20Subramaniar%20Temple%20Karak%20Pahang&amp;navigate=yes">Waze</a>
       </p>
@@ -74,13 +73,13 @@
 
   <!-- 4. RSVP -->
   <div class="hold">
-  <section class="page rsvp" id="rsvp" data-art="rsvp" aria-labelledby="rsvp-h">
+  <section class="page rsvp" id="rsvp" data-art="rsvp" data-next="Scroll for one last note" aria-labelledby="rsvp-h">
     <div class="art"></div>
     <div class="content">
       <h2 class="write" id="rsvp-h">RSVP</h2>
       <p class="lead rv" style="--d:.3s">Will you be joining us?</p>
 
-      <form id="form" novalidate>
+      <form id="form" data-clear novalidate>
         <fieldset class="choice rv">
           <legend class="sr">Will you attend the wedding?</legend>
           <label><input type="radio" name="attending" id="a-yes" value="yes"><span>Joyfully attending</span></label>
@@ -116,7 +115,7 @@
         <p class="err center" id="e-send" role="alert"></p>
       </form>
 
-      <div class="thanks" id="thanks" tabindex="-1" hidden>
+      <div class="thanks" id="thanks" data-clear tabindex="-1" hidden>
         <img src="assets/lotus.jpg" alt="">
         <h3 id="t-title"></h3>
         <p id="t-body"></p>
@@ -153,6 +152,8 @@
     </div>
   </section>
   </div>
+
+  <button class="next" id="next" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
 </main>
 
 <canvas id="petals" aria-hidden="true"></canvas>

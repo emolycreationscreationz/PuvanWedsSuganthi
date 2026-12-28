@@ -37,7 +37,16 @@
   };
   const home = i => Math.ceil(from[i] + arrive(i));
   const goTo = id => glideTo(home(pages.findIndex(p => p.id === id)), 1300);
-  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => goTo(b.dataset.go)));
+  // Gold prompt: shown while a page is at rest and the prompt would not cover its words
+  const next = $("next"); let showing = -1;
+  next.addEventListener("click", () => { if (showing >= 0) goTo(pages[showing + 1].id); });
+  const prompt = () => {
+    const i = pages.findIndex(p => p.classList.contains("on")), text = i >= 0 && pages[i].dataset.next;
+    const low = text ? Math.max(...[...pages[i].querySelectorAll("[data-clear]")].map(e => e.getBoundingClientRect().bottom)) : Infinity;
+    const show = low < innerHeight - 72 && !/^INPUT$/.test(document.activeElement.tagName + (document.activeElement.type === "radio" ? "r" : ""));
+    if (show && showing !== i) { next.firstElementChild.textContent = text; showing = i; }
+    next.classList.toggle("show", show);
+  };
 
   // A swipe that ends between two pages finishes the change by itself
   let touching = false, resting = 0, prevY = 0, way = 1;
@@ -54,7 +63,7 @@
   for (const e of ["touchend", "touchcancel"]) addEventListener(e, ev => { touching = ev.touches.length > 0; rest(); }, { passive: true });
   addEventListener("wheel", grab, { passive: true }); addEventListener("keydown", grab);
   // Keyboard focus can land on a page that is not showing: travel to it
-  book.addEventListener("focusin", e => { const p = e.target.closest(".page"); if (opened && !p.classList.contains("on")) glideTo(home(pages.indexOf(p)), 900); });
+  book.addEventListener("focusin", e => { const p = e.target.closest(".page"); if (p && opened && !p.classList.contains("on")) glideTo(home(pages.indexOf(p)), 900); });
 
   const soaked = pages.map((_, i) => i ? 0 : 1);
   let last = 0, odd = 0, lastY = 0;
@@ -78,6 +87,7 @@
       if (moving || odd) art.draw(t);
     });
     if (opened && !calm) { Petals.push((y - lastY) * .7); Petals.tick(dt); }
+    if (opened) prompt();
     lastY = y; requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
@@ -95,11 +105,11 @@
 
   /* ---------- opening ---------- */
   const cover = $("cover"), film = $("film");
-  // Resolves as the flaps part, or if the film cannot play.
+  // Resolves when every flap is fully open (the film itself plays on), or if it cannot play.
   const playFilm = () => new Promise(done => {
     const watch = () => {
       if (film.currentTime > .02) cover.classList.add("playing");
-      film.currentTime > 1.42 || film.ended ? done() : requestAnimationFrame(watch);
+      film.currentTime > 2.4 || film.ended ? done() : requestAnimationFrame(watch);
     };
     film.addEventListener("error", done); film.play().then(watch, done);
     setTimeout(done, 7000);
@@ -109,11 +119,18 @@
     cover.classList.add("opening"); startMusic();
     if (!calm) await playFilm();
     scrollTo(0, 0);
-    cover.classList.add("blooming");
-    await wait(calm ? 50 : 850);
+    if (cover.classList.contains("playing")) {
+      // The painting lies at 45,112 and is 631 wide in the 720 x 1280 film: move it onto the page exactly
+      const w = cover.clientWidth, h = cover.clientHeight, s = Math.max(w / 720, h / 1280), k = w / (631 * s);
+      const x = (w - 720 * s) / 2 + 45 * s, y = (h - 1280 * s) / 2 + 112 * s;
+      cover.classList.add("diving");
+      document.querySelector(".cover-stage").style.transform = `translate(${-x * k}px,${-y * k}px) scale(${k})`;
+      await wait(1350);
+    }
+    cover.classList.add("gone");
     opened = true; document.body.classList.remove("sealed"); book.inert = false;
     if (!calm) Petals.drift(innerWidth > 700 ? 18 : 11);
-    await wait(calm ? 50 : 1750);
+    await wait(calm ? 50 : 700);
     cover.remove();
   };
   cover.addEventListener("click", open);
