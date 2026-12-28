@@ -7,7 +7,7 @@ Opening the file directly also works, but the paintings stay still.
 
 ## Connect the RSVP form to Google Sheets
 
-1. Create a Google Sheet, then choose **Extensions > Apps Script**.
+1. Open the RSVP Google Sheet (tabs *RSVP* and *Totals*), then choose **Extensions > Apps Script**.
 2. Replace the code there with `google-apps-script/Code.gs` and save.
 3. Choose **Deploy > New deployment > Web app**. Set **Execute as** to *Me* and **Who has access** to *Anyone*.
 4. Copy the web app address (it ends in `/exec`) into `rsvpEndpoint` in `js/config.js`.

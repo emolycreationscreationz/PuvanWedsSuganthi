@@ -36,6 +36,12 @@ function doPost(e) {
   }
 }
 
+/** Opening the web app address in a browser shows whether it is connected. No guest details are shown. */
+function doGet() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
+  return ContentService.createTextOutput(sheet ? 'The RSVP sheet is connected.' : 'The RSVP tab was not found.');
+}
+
 function count(v) { return Math.max(0, Math.min(50, Math.floor(Number(v)) || 0)); }
 
 function reply(o) {
