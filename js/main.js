@@ -175,10 +175,11 @@
   };
   const send = async v => {
     if (!cfg.rsvpEndpoint) return;                       // not connected yet: preview only
+    // nonveg repeats the pax: the first version of the script counts pax from it, the current one ignores it
     // text/plain avoids a preflight request, which Apps Script cannot answer
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
     try {
-      const r = await fetch(cfg.rsvpEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(v), signal: stop.signal });
+      const r = await fetch(cfg.rsvpEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...v, nonveg: v.pax }), signal: stop.signal });
       if (!(await r.json()).ok) throw Error("refused");
     } finally { clearTimeout(timer); }
   };
