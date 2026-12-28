@@ -20,6 +20,8 @@ A guest who changes their reply on the same phone updates their own row.
 | To change | Edit |
 | --- | --- |
 | Names, date, venue, wording | `index.html` (also `assets/wedding.ics` and the calendar links) |
+| Background music | `assets/music.mp3` (starts with the seal, loops, no controls) |
+| Pace of the page changes | `soak` and `glideTo` in `js/main.js` |
 | Largest party size | `maxPax` in `js/config.js` |
 | Colours and type | the top of `css/style.css` |
 | How the paintings move | `js/painting.js` and `assets/mask-*.png` |

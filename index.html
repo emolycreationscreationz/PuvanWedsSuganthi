@@ -18,28 +18,26 @@
 <link rel="preload" as="image" href="assets/opening-first.jpg">
 <link rel="preload" as="font" type="font/woff2" href="fonts/italianno-latin-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<noscript><style>.cover{display:none}html{overflow:auto!important}.rv,.write{opacity:1!important;-webkit-mask:none!important;mask:none!important}</style></noscript>
+<noscript><style>.cover{display:none}html{overflow:auto!important}.rv,.write,.content{opacity:1!important;-webkit-mask:none!important;mask:none!important}</style></noscript>
 </head>
 <body class="sealed">
 
 <!-- 1. Opening -->
 <div class="cover" id="cover">
   <div class="cover-stage">
-    <video id="film" playsinline preload="auto" poster="assets/opening-first.jpg" src="assets/opening.mp4"></video>
+    <video id="film" muted playsinline preload="auto" poster="assets/opening-first.jpg" src="assets/opening.mp4"></video>
     <img id="still" src="assets/opening-first.jpg" alt="A handmade paper envelope painted with pink lotuses, tied with ribbon and closed with a gold wax seal">
-    <div class="card-words" aria-hidden="true">
-      <p>With joyful hearts</p>
-      <p>we invite you to</p>
-      <p>the wedding of</p>
-    </div>
   </div>
   <button class="seal" id="seal" aria-label="Break the wax seal and open the invitation"><i></i><i></i></button>
   <p class="seal-hint" id="hint">Tap the seal to open</p>
 </div>
 
+<audio id="music" src="assets/music.mp3" preload="auto" loop></audio>
+
 <main class="book" id="book" inert>
 
   <!-- 2. Bride and groom -->
+  <div class="hold">
   <section class="page names" id="names" data-art="names" aria-label="The couple">
     <div class="art"></div>
     <div class="content">
@@ -51,8 +49,10 @@
       <button class="cue rv" style="--d:4s" data-go="venue" aria-label="Go to the wedding details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
     </div>
   </section>
+  </div>
 
   <!-- 3. Date, time and venue -->
+  <div class="hold">
   <section class="page venue" id="venue" data-art="venue" aria-labelledby="venue-h">
     <div class="art"></div>
     <div class="content">
@@ -70,8 +70,10 @@
       </p>
     </div>
   </section>
+  </div>
 
   <!-- 4. RSVP -->
+  <div class="hold">
   <section class="page rsvp" id="rsvp" data-art="rsvp" aria-labelledby="rsvp-h">
     <div class="art"></div>
     <div class="content">
@@ -97,7 +99,7 @@
           <p class="err" id="e-phone" role="alert"></p>
         </div>
 
-        <div class="fold" id="party"><div>
+        <div class="fold shut" id="party"><div>
           <div class="count main" data-count="pax">
             <span class="lab" id="l-pax">Number of pax<small>Including yourself</small></span>
           </div>
@@ -123,8 +125,10 @@
       </div>
     </div>
   </section>
+  </div>
 
   <!-- 5. Closing -->
+  <div class="hold">
   <section class="page closing" id="closing" data-art="closing" aria-label="Closing message">
     <div class="art"></div>
     <div class="content">
@@ -147,6 +151,7 @@
       </p>
     </div>
   </section>
+  </div>
 </main>
 
 <canvas id="petals" aria-hidden="true"></canvas>
