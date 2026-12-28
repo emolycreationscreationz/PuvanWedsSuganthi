@@ -1,4 +1,6 @@
 /** Receives RSVPs from the invitation and writes one row per guest reply. */
+// The one spreadsheet replies are saved in (the long code in its address)
+const BOOK = '1tnEHeG0KT4MkD5j9LWhRqi06fyC6WlF2woCWQo2D7WA';
 const SHEET = 'RSVP';
 const HEAD = ['Received', 'Attending', 'Name', 'Phone', 'Pax', 'Vegetarian', 'Non-vegetarian', 'Reply ID'];
 
@@ -14,7 +16,7 @@ function doPost(e) {
     if (!name || !phone || !/^[a-z0-9]+$/.test(id) || (!yes && d.attending !== 'no')) throw new Error('Incomplete reply');
     const veg = yes ? count(d.veg) : 0, non = yes ? count(d.nonveg) : 0;
 
-    const book = SpreadsheetApp.getActiveSpreadsheet();
+    const book = SpreadsheetApp.openById(BOOK);
     const sheet = book.getSheetByName(SHEET) || book.insertSheet(SHEET);
     if (!sheet.getLastRow()) {
       sheet.appendRow(HEAD);
@@ -38,8 +40,14 @@ function doPost(e) {
 
 /** Opening the web app address in a browser shows whether it is connected. No guest details are shown. */
 function doGet() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
-  return ContentService.createTextOutput(sheet ? 'The RSVP sheet is connected.' : 'The RSVP tab was not found.');
+  let text;
+  try {
+    const sheet = SpreadsheetApp.openById(BOOK).getSheetByName(SHEET);
+    text = sheet ? 'Connected to the Puvan & Suganthi RSVP sheet.' : 'The RSVP tab was not found.';
+  } catch (err) {
+    text = 'This Google account cannot open the RSVP sheet.';
+  }
+  return ContentService.createTextOutput(text);
 }
 
 function count(v) { return Math.max(0, Math.min(50, Math.floor(Number(v)) || 0)); }

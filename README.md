@@ -8,9 +8,11 @@ Opening the file directly also works, but the paintings stay still.
 ## Connect the RSVP form to Google Sheets
 
 1. Open the RSVP Google Sheet (tabs *RSVP* and *Totals*), then choose **Extensions > Apps Script**.
-2. Replace the code there with `google-apps-script/Code.gs` and save.
+2. Replace the code there with `google-apps-script/Code.gs` and save. `BOOK` at the top is the code of the sheet that replies go to.
 3. Choose **Deploy > New deployment > Web app**. Set **Execute as** to *Me* and **Who has access** to *Anyone*.
 4. Copy the web app address (it ends in `/exec`) into `rsvpEndpoint` in `js/config.js`.
+
+After changing the script, use **Deploy > Manage deployments > Edit > New version** so the address stays the same.
 
 Until step 4 is done, replies are **not** collected and the thank-you message says so.
 A guest who changes their reply on the same phone updates their own row.
