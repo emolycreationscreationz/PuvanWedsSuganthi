@@ -2,7 +2,7 @@
 // The one spreadsheet replies are saved in (the long code in its address)
 const BOOK = '1tnEHeG0KT4MkD5j9LWhRqi06fyC6WlF2woCWQo2D7WA';
 const SHEET = 'RSVP';
-const HEAD = ['Received', 'Attending', 'Name', 'Phone', 'Pax', 'Vegetarian', 'Non-vegetarian'];
+const HEAD = ['Received', 'Attending', 'Name', 'Phone', 'Pax'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -14,17 +14,18 @@ function doPost(e) {
     const phone = String(d.phone || '').trim().slice(0, 20);
     const id = String(d.id || '').slice(0, 40);
     if (!name || !phone || !/^[a-z0-9]+$/.test(id) || (!yes && d.attending !== 'no')) throw new Error('Incomplete reply');
-    const veg = yes ? count(d.veg) : 0, non = yes ? count(d.nonveg) : 0;
+    const pax = yes ? Math.min(50, Math.floor(Number(d.pax)) || 0) : 0;
+    if (yes && pax < 1) throw new Error('Incomplete reply');
 
     const book = SpreadsheetApp.openById(BOOK);
     const sheet = book.getSheetByName(SHEET) || book.insertSheet(SHEET);
     if (!sheet.getLastRow()) {
       sheet.appendRow(HEAD);
       sheet.setFrozenRows(1);
-      sheet.getRange('A1:G1').setFontWeight('bold');
+      sheet.getRange('A1:E1').setFontWeight('bold');
     }
     // The leading apostrophe keeps guests' text as text (phone zeros stay, formulas never run)
-    const row = [new Date(), yes ? 'Yes' : 'No', "'" + name, "'" + phone, veg + non, veg, non];
+    const row = [new Date(), yes ? 'Yes' : 'No', "'" + name, "'" + phone, pax];
     // A guest who changes their reply updates their own row. The script remembers, outside the
     // sheet, the name and phone each device last sent. If that row was edited or removed, a new row is added.
     const memory = PropertiesService.getScriptProperties();
@@ -48,14 +49,12 @@ function doGet() {
   let text;
   try {
     const sheet = SpreadsheetApp.openById(BOOK).getSheetByName(SHEET);
-    text = sheet ? 'Connected to the Puvan & Suganthi RSVP sheet.' : 'The RSVP tab was not found.';
+    text = sheet ? 'Connected to the Puvan & Suganthi RSVP sheet. Collecting number of pax.' : 'The RSVP tab was not found.';
   } catch (err) {
     text = 'This Google account cannot open the RSVP sheet.';
   }
   return ContentService.createTextOutput(text);
 }
-
-function count(v) { return Math.max(0, Math.min(50, Math.floor(Number(v)) || 0)); }
 
 function reply(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);

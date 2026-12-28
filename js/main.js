@@ -140,39 +140,22 @@
   $("days").textContent = left > 1 ? `${left} days to go` : left === 1 ? "Tomorrow is the day" : left === 0 ? "Today is the day" : "";
 
   /* ---------- RSVP ---------- */
-  const cfg = window.INVITE, form = $("form"), n = { pax: 1, veg: 0, nonveg: 0 }, ui = {};
-  const names = { pax: "pax", veg: "vegetarian", nonveg: "non-vegetarian" };
-  document.querySelectorAll(".count").forEach(row => {
-    const k = row.dataset.count, box = document.createElement("div"); box.className = "step";
-    box.innerHTML = `<button type="button" aria-label="Fewer ${names[k]}">−</button><output aria-labelledby="l-${k}"></output><button type="button" aria-label="More ${names[k]}">+</button>`;
-    const [less, out, more] = box.children; ui[k] = { less, out, more };
-    less.addEventListener("click", () => change(k, -1)); more.addEventListener("click", () => change(k, 1));
-    row.append(box);
-  });
-  const change = (k, by) => {
-    n[k] += by;
-    if (k === "pax") { while (n.veg + n.nonveg > n.pax) n[n.nonveg ? "nonveg" : "veg"]--; }
-    else { const other = k === "veg" ? "nonveg" : "veg"; if (n.veg + n.nonveg > n.pax) n[other]--; }
-    ui[k].out.classList.remove("pop"); void ui[k].out.offsetWidth; ui[k].out.classList.add("pop");
-    paint(); draft();
+  const cfg = window.INVITE, form = $("form"), n = { pax: 1 };
+  const box = document.createElement("div"); box.className = "step";
+  box.innerHTML = `<button type="button" aria-label="Fewer pax">−</button><output aria-labelledby="l-pax"></output><button type="button" aria-label="More pax">+</button>`;
+  const [less, out, more] = box.children; $("count").append(box);
+  const change = by => {
+    n.pax += by; out.classList.remove("pop"); void out.offsetWidth; out.classList.add("pop"); paint(); draft();
   };
-  const paint = () => {
-    for (const k in ui) {
-      ui[k].out.textContent = n[k];
-      ui[k].less.disabled = n[k] <= (k === "pax" ? 1 : 0);
-      ui[k].more.disabled = n[k] >= (k === "pax" ? cfg.maxPax : n.pax);
-    }
-    const rest = n.pax - n.veg - n.nonveg;
-    $("tally").classList.remove("bad");
-    $("tally").textContent = rest ? `Please choose a meal for ${rest === n.pax ? (rest === 1 ? "1 person" : `${rest} people`) : `${rest} more`}` : "All meals chosen";
-  };
+  less.addEventListener("click", () => change(-1)); more.addEventListener("click", () => change(1));
+  const paint = () => { out.textContent = n.pax; less.disabled = n.pax <= 1; more.disabled = n.pax >= cfg.maxPax; };
   const coming = () => form.attending.value;
-  const values = () => ({ attending: coming(), name: $("name").value.trim(), phone: $("phone").value.trim(), ...(coming() === "yes" ? n : { pax: 0, veg: 0, nonveg: 0 }) });
+  const values = () => ({ attending: coming(), name: $("name").value.trim(), phone: $("phone").value.trim(), ...(coming() === "yes" ? n : { pax: 0 }) });
   const fill = v => {
     if (!v) return;
     if (v.attending) $(v.attending === "no" ? "a-no" : "a-yes").checked = true;
     $("name").value = v.name || ""; $("phone").value = v.phone || "";
-    if (v.pax) Object.assign(n, { pax: v.pax, veg: v.veg, nonveg: v.nonveg });
+    if (v.pax) n.pax = v.pax;
     fold(); paint();
   };
   const fold = () => $("party").classList.toggle("shut", coming() !== "yes");
@@ -187,10 +170,6 @@
       [say("name", v.name ? "" : "Please enter your name."), $("name")],
       [say("phone", digits.length >= 8 && digits.length <= 15 && /^[\d\s+()-]+$/.test(v.phone) ? "" : "Please enter a phone number we can reach you on."), $("phone")]
     ];
-    if (v.attending === "yes") {
-      const meals = v.veg + v.nonveg === v.pax; if (!meals) $("tally").classList.add("bad");
-      ok.push([meals, ui.veg.more]);
-    }
     const bad = ok.find(o => !o[0]); if (bad) bad[1].focus();
     return !bad;
   };
@@ -207,7 +186,7 @@
     const yes = v.attending === "yes";
     $("t-title").textContent = yes ? `See you there, ${v.name}` : `Thank you, ${v.name}`;
     $("t-body").textContent = yes
-      ? `${v.pax} pax: ${[v.veg && `${v.veg} vegetarian`, v.nonveg && `${v.nonveg} non\u2011vegetarian`].filter(Boolean).join(" and ")}.`
+      ? `We have saved ${v.pax === 1 ? "a place" : `${v.pax} places`} for you.`
       : "We will miss you, and we will feel your blessings from afar.";
     $("t-note").hidden = !!cfg.rsvpEndpoint;
     form.hidden = true; document.querySelector(".lead").hidden = true; $("thanks").hidden = false;
