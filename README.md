@@ -30,3 +30,5 @@ A guest who changes their reply on the same phone updates their own row.
 | Colours and type | the top of `css/style.css` |
 | How the paintings move | `js/painting.js` and `assets/mask-*.png` |
 | WhatsApp link preview | the `og:` tags in `index.html` and `assets/share.jpg` |
+
+After editing anything in `css/` or `js/`, run `./version.sh` before committing. It stops phones from mixing the new page with an old saved style.
