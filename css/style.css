@@ -114,7 +114,7 @@ h2{font:400 calc(var(--w)*.118)/1.1 var(--script);color:var(--silk)}
 /* 4 rsvp */
 .rsvp .content{justify-content:flex-start;padding:calc(var(--w)*.25) calc(var(--w)*.12) calc(var(--w)*.62)}
 .rsvp h2{font-size:calc(var(--w)*.2);line-height:.95;padding:0 .3em}
-.lead{font-size:20px;margin:6px 0 calc(var(--w)*.17)}
+.lead{font-size:20px;margin:6px 0 calc(var(--w)*.12)}
 form{width:100%;text-align:left}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px}
 .choice label{position:relative;display:flex}
@@ -142,6 +142,12 @@ form{width:100%;text-align:left}
 .step output{width:46px;text-align:center;font-size:24px;font-weight:700;font-feature-settings:"lnum"}
 .step output.pop{animation:pop .35s var(--ease)}
 @keyframes pop{40%{transform:scale(1.4)}}
+.by{display:block;margin-top:calc(var(--w)*.045);font-size:18px}.by b{font-weight:700;color:var(--silk)}
+.ask{width:calc(var(--w)*.86);margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ask p{grid-column:1/-1;font-size:18px}
+.wa{gap:9px;padding:9px 8px;border-radius:14px;white-space:nowrap;font-size:16px;font-feature-settings:"lnum";text-align:left}
+.wa b{display:block;font-size:18px}.wa svg{flex:none;width:26px;fill:#13783f;transition:fill .25s}
+@media(hover:hover){.wa:hover svg{fill:currentColor}}
 .thanks{outline:0;padding:0 0 20px;animation:rise 1s var(--ease)}
 .thanks img{width:70%;mix-blend-mode:multiply;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);mask:radial-gradient(closest-side,#000 72%,transparent)}
 .thanks h3{font:400 calc(var(--w)*.115)/1.1 var(--script);color:var(--silk);overflow-wrap:anywhere}
