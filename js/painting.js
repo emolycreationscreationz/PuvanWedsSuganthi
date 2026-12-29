@@ -6,7 +6,7 @@
   const ART_W = 1125;
   // a: height of the fixed top part, b: height of the fixed bottom part (artwork pixels, same as style.css)
   const SPEC = {
-    names:   { h: 1840, a: 940, b: 260, kolam: [565, 605], sky: 0 },
+    couple:  { h: 3000, a: 3000, b: 0,   kolam: [575, 1215], sky: 0 },
     venue:   { h: 2000, a: 60,   b: 1400, kolam: [565, 1890], sky: 700 },
     rsvp:    { h: 2000, a: 780,  b: 560,  sky: 0 },
     closing: { h: 2000, a: 60,   b: 1000, water: 1, sky: 1150 }
@@ -16,7 +16,7 @@
 precision highp float;
 uniform sampler2D I,M,C;
 uniform vec2 R,S,Kc,Bc;            // canvas size, fixed parts, kolam centre
-uniform float T,K,Z,Water,Kolam,Sky,P,AH;
+uniform float T,K,Z,Water,Kolam,Sky,P,AH,Up;   // Up: how far the picture is moved up
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
@@ -24,9 +24,9 @@ void main(){
   vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R.x;
   float H=R.y/R.x;
   vec2 c=vec2(.5,H*.5); p=(p-c)/Z+c;
-  float v=p.y;
+  float v=p.y+Up;
   if(p.y>H-S.y) v=AH-(H-p.y);
-  else if(p.y>S.x) v=mix(S.x,AH-S.y,(p.y-S.x)/max(H-S.x-S.y,.001));
+  else if(v>S.x) v=mix(S.x,AH-S.y,(p.y-S.x)/max(H-S.x-S.y,.001));
   vec2 q=vec2(p.x,v), k=vec2(1.,1./AH);
   vec3 m=texture2D(M,q*k).rgb;
   vec2 d=vec2(0.);
@@ -74,7 +74,7 @@ void main(){
   class Painting {
     constructor(page) {
       this.page = page; this.name = page.dataset.art; this.spec = SPEC[this.name];
-      this.host = page.querySelector(".art"); this.kolamAt = 0; this.ready = false;
+      this.host = page.querySelector(".art"); this.words = page.querySelector(".content"); this.kolamAt = 0; this.ready = false;
       this.shown = 1; this.leaving = 0; this.view = [.5, .8]; // set every frame by main.js
     }
     async init() {
@@ -96,7 +96,7 @@ void main(){
       gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "p");
       gl.vertexAttribPointer(gl.getAttribLocation(pr, "p"), 2, gl.FLOAT, false, 0, 0);
       const u = this.u = {};
-      for (const k of ["I", "M", "C", "R", "S", "Kc", "Bc", "P", "AH", "T", "K", "Z", "Water", "Kolam", "Sky"]) u[k] = gl.getUniformLocation(pr, k);
+      for (const k of ["I", "M", "C", "R", "S", "Kc", "Bc", "P", "AH", "Up", "T", "K", "Z", "Water", "Kolam", "Sky"]) u[k] = gl.getUniformLocation(pr, k);
       [img, mask, clean].forEach((im, i) => {
         gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
@@ -115,8 +115,9 @@ void main(){
     resize() {
       if (!this.ready) return;
       const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(this.host.clientWidth * d), h = Math.round(this.host.clientHeight * d);
-      if (w && (this.cv.width !== w || this.cv.height !== h)) {
-        this.cv.width = w; this.cv.height = h; this.gl.viewport(0, 0, w, h); this.draw(this.last || 0);
+      const up = this.name === "couple" ? -this.words.offsetTop / this.host.clientWidth : 0;
+      if (w && (this.up !== up || this.cv.width !== w || this.cv.height !== h)) {
+        this.up = up; this.cv.width = w; this.cv.height = h; this.gl.viewport(0, 0, w, h); this.draw(this.last || 0);
       }
     }
     draw(t) {
@@ -124,7 +125,7 @@ void main(){
       const { gl, u, spec } = this;
       const k = this.kolamAt ? Math.min(Math.max((t - this.kolamAt) / 4.2, 0), 1) : 0;
       gl.uniform2f(u.R, this.cv.width, this.cv.height);
-      gl.uniform1f(u.T, t); gl.uniform1f(u.P, this.shown); gl.uniform2f(u.Bc, this.view[0], this.view[1]); gl.uniform1f(u.Z, 1 + .1 * Math.pow(1 - this.shown, 2) + .05 * this.leaving);
+      gl.uniform1f(u.Up, this.up || 0); gl.uniform1f(u.T, t); gl.uniform1f(u.P, this.shown); gl.uniform2f(u.Bc, this.view[0], this.view[1]); gl.uniform1f(u.Z, 1 + .1 * Math.pow(1 - this.shown, 2) + .05 * this.leaving);
       gl.uniform1f(u.K, spec.kolam ? k * k * (3 - 2 * k) : 1);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }

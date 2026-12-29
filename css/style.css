@@ -52,9 +52,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ruler{position:fixed;top:0;width:0;height:100lvh;visibility:hidden}
 /* The plain middle of each painting stretches, so nothing painted is ever cropped or squashed. */
 .art,.art canvas{position:absolute;inset:0;width:100%;height:100%}
-.art.live{border-image:none!important}
+.art.live{border-image:none!important;background:none!important}
 .art{z-index:-1;border:0 solid transparent;border-image-repeat:stretch}
-.names .art{border-image-source:url(../assets/names.webp);border-image-slice:940 0 260 0 fill;border-image-width:calc(var(--w)*.8356) 0 calc(var(--w)*.2311) 0}
+.names .art{background:url(../assets/couple.webp) 0 var(--lift)/100% auto no-repeat}
 .venue .art{border-image-source:url(../assets/venue.webp);border-image-slice:60 0 1400 0 fill;border-image-width:calc(var(--w)*.0533) 0 calc(var(--w)*1.2444) 0}
 .rsvp .art{border-image-source:url(../assets/rsvp.webp);border-image-slice:780 0 560 0 fill;border-image-width:calc(var(--w)*.6933) 0 calc(var(--w)*.4978) 0}
 .closing .art{border-image-source:url(../assets/closing.webp);border-image-slice:60 0 1000 0 fill;border-image-width:calc(var(--w)*.0533) 0 calc(var(--w)*.8889) 0}
@@ -69,14 +69,19 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .on .write{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position .9s cubic-bezier(.4,.1,.4,1),mask-position .9s cubic-bezier(.4,.1,.4,1);transition-delay:calc(var(--d,0s)*var(--pace))}
 
 /* 2 names */
-.names{min-height:max(100lvh,calc(var(--w)*1.7));
-  --n:clamp(calc(var(--w)*.86),calc((100svh - 72px - var(--w)*.8)*1.27),var(--w))}  /* names shrink a little on short screens, to leave room for the gold prompt */
-.names .content{padding:calc(var(--w)*.8) 0 calc(68px + 100lvh - 100svh);justify-content:space-evenly}
-h1{font-weight:400;color:var(--silk);line-height:1}
-.who{display:block}
-h1 .write{display:block;font:calc(var(--n)*.205)/1 var(--script);padding:.06em .3em 0}
-.small{display:block;font-size:calc(var(--n)*.054);line-height:1.1;letter-spacing:.02em;color:var(--ink)}
-.amp{display:block;font:calc(var(--n)*.105)/1 var(--script);color:var(--gold);margin:calc(var(--n)*.035) 0}
+/* The artwork is 1125 wide; --x, --y and --s are its pixels / 1125. On short screens the picture moves up
+   (--lift), so that both names and the gold prompt are in view at once. */
+.names{min-height:100lvh;--lift:min(0px,calc(100svh - 78px - var(--w)*1.684))}
+.names .content{position:absolute;top:var(--lift);left:0;height:calc(var(--w)*1.7778)}
+.names .content img,.blooms i{position:absolute;left:calc(var(--w)*var(--x));top:calc(var(--w)*var(--y))}
+.names .content img{width:calc(var(--w)*var(--s));height:auto}
+.grow{clip-path:inset(0 50%);transition:clip-path .1s .5s}
+.on .grow{clip-path:inset(0);transition:clip-path .9s var(--ease) calc(var(--d)*var(--pace))}
+/* loose marigolds: fall, spin and land, then stir a little */
+.blooms i{--b:calc(var(--w)*.1244);width:var(--b);height:var(--b);margin:calc(var(--b)/-2);background:url(../assets/marigolds.webp) calc(var(--b)*var(--i)*-1) 0/auto 100%;opacity:0}
+.on .blooms i{opacity:1;animation:land 1.9s calc(var(--t)*.6) cubic-bezier(.25,.6,.3,1) backwards,stir calc(5s + var(--t)*2) calc(var(--t)*.6 + 1.9s) ease-in-out infinite}
+@keyframes land{0%{opacity:0;transform:translate(calc(var(--w)*.12),calc(var(--w)*-.95)) rotate(-300deg) scale(1.25)}25%{opacity:1}78%{transform:translate(calc(var(--w)*-.012),0) rotate(14deg)}100%{transform:none}}
+@keyframes stir{50%{transform:translateY(-3px) rotate(9deg)}}
 @keyframes nod{50%{transform:translateY(7px)}}
 
 /* gold prompt to keep scrolling */
