@@ -23,7 +23,7 @@ A guest who changes their reply on the same phone updates their own row.
 | --- | --- |
 | Names, date, venue, wording | `index.html` (also `assets/wedding.ics` and the calendar links) |
 | Gold scroll prompts | `data-next` on each page in `index.html` |
-| Background music | `assets/music.mp3` (starts when the door is pressed, loops, no controls) |
+| Background music | `assets/song.mp3` (starts when the door is pressed, loops, no controls) |
 | How quickly words appear | `--pace` at the top of `css/style.css` |
 | Pace of the page changes | `soak` and `glideTo` in `js/main.js` |
 | Largest party size | `maxPax` in `js/config.js` |
