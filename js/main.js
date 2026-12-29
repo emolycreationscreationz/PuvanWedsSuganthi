@@ -92,7 +92,7 @@
   };
   requestAnimationFrame(frame);
 
-  /* ---------- music: starts with the seal and loops, with no controls ---------- */
+  /* ---------- music: starts with the door and loops, with no controls ---------- */
   const music = $("music");
   const sing = () => { if (music.paused && !document.hidden) music.play().catch(() => {}); };
   const startMusic = () => {
@@ -105,32 +105,25 @@
 
   /* ---------- opening ---------- */
   const cover = $("cover"), film = $("film");
-  // Resolves when every flap is fully open (the film itself plays on), or if it cannot play.
+  // Resolves once the guest has walked through the doors (the film itself plays on), or if it cannot play.
   const playFilm = () => new Promise(done => {
     const watch = () => {
       if (film.currentTime > .02) cover.classList.add("playing");
-      film.currentTime > 2.4 || film.ended ? done() : requestAnimationFrame(watch);
+      film.currentTime > 3.9 || film.ended ? done() : requestAnimationFrame(watch);
     };
     film.addEventListener("error", done); film.play().then(watch, done);
-    setTimeout(done, 7000);
+    setTimeout(done, 9000);
   });
   const open = async () => {
     if (cover.classList.contains("opening")) return;
     cover.classList.add("opening"); startMusic();
     if (!calm) await playFilm();
     scrollTo(0, 0);
-    if (cover.classList.contains("playing")) {
-      // The painting lies at 45,112 and is 631 wide in the 720 x 1280 film: move it onto the page exactly
-      const w = cover.clientWidth, h = cover.clientHeight, s = Math.max(w / 720, h / 1280), k = w / (631 * s);
-      const x = (w - 720 * s) / 2 + 45 * s, y = (h - 1280 * s) / 2 + 112 * s;
-      cover.classList.add("diving");
-      document.querySelector(".cover-stage").style.transform = `translate(${-x * k}px,${-y * k}px) scale(${k})`;
-      await wait(1350);
-    }
-    cover.classList.add("gone");
+    cover.classList.add("inside");
+    if (!calm) await wait(700);                            // the names arrive once the garden has nearly gone
     opened = true; document.body.classList.remove("sealed"); book.inert = false;
     if (!calm) Petals.drift(innerWidth > 700 ? 18 : 11);
-    await wait(calm ? 50 : 700);
+    await wait(calm ? 50 : 850);
     cover.remove();
   };
   cover.addEventListener("click", open);

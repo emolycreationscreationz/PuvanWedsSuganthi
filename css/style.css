@@ -28,24 +28,21 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 
 /* ---------- opening ---------- */
-.cover{position:fixed;inset:0;margin:auto;width:var(--w);z-index:50;overflow:hidden;background:#ebe4d8;cursor:pointer}
+.cover{position:fixed;inset:0;margin:auto;width:var(--w);z-index:50;overflow:hidden;background:#3a1a08;cursor:pointer}
 .cover-stage{position:absolute;inset:0}
 .cover-stage>video,.cover-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover-stage>img{transition:opacity .25s}
 .playing .cover-stage>img{opacity:0}
-.seal{position:absolute;left:50%;top:50%;width:max(24.5vh,calc(var(--w)*.245));max-width:46%;aspect-ratio:1;translate:-50% -50%;border:0;border-radius:50%;background:none;padding:0}
-.seal i{position:absolute;inset:6%;border-radius:50%;border:2px solid #b98a3c;opacity:0;animation:ring 2.8s ease-out infinite}
-.seal i+i{animation-delay:1.4s}
-.seal::after{content:"";position:absolute;inset:12%;border-radius:50%;background:linear-gradient(115deg,transparent 42%,#fff3cf99 50%,transparent 58%) 130% 0/260% 100% no-repeat;mix-blend-mode:screen;animation:sheen 4s ease-in-out infinite}
-@keyframes ring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.55);opacity:0}}
-@keyframes sheen{0%,35%{background-position:130% 0}75%,100%{background-position:-40% 0}}
-.seal-hint{position:absolute;left:0;right:0;bottom:max(7%,30px);text-align:center;font-size:21px;font-style:italic;color:#5d3a1c;transition:opacity .4s;animation:breathe 2.8s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.6}}
-.opening .seal,.opening .seal-hint{opacity:0;animation:none;pointer-events:none;transition:opacity .25s}
-/* The camera glides into the painting inside the envelope until it is the page itself (see main.js) */
-.cover-stage{transform-origin:0 0}
-.diving .cover-stage{transition:transform 1.7s cubic-bezier(.5,0,.2,1)}
-.gone{opacity:0;transition:opacity .6s ease;pointer-events:none}
+.door{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.door span{position:absolute;left:0;right:0;top:40%;z-index:0;font:calc(var(--w)*.15)/1 var(--script);color:#ffe2a0;text-shadow:0 1px 2px #1c0a02,0 2px 14px #1c0a02,0 0 34px #1c0a02;animation:float 3.6s ease-in-out infinite;transition:opacity .35s}
+.door span::before{content:"";position:absolute;z-index:-1;inset:-34% 2%;background:radial-gradient(closest-side,#1c0a02d9,#1c0a0299 45%,transparent)}
+.door:focus-visible{outline:3px solid #ffe2a0;outline-offset:-8px}
+@keyframes float{50%{transform:translateY(-14px)}}
+.opening .door{pointer-events:none}.opening .door span{opacity:0}
+/* The walk through the doors carries on while it melts into the names page (see main.js) */
+.cover-stage{transform-origin:50% 42%}
+.inside{opacity:0;pointer-events:none;transition:opacity 1.5s cubic-bezier(.45,0,.4,1)}
+.inside .cover-stage{transform:scale(1.14);transition:transform 1.9s cubic-bezier(.3,0,.6,1)}
 
 /* ---------- pages: held still while the next painting soaks in (see main.js) ---------- */
 .book{position:relative;width:var(--w);margin:auto;box-shadow:0 0 70px #4a2a1a40}
